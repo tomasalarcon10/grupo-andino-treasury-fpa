@@ -1,0 +1,1097 @@
+{
+  "info": {
+    "name": "Tesorería Andina API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Filial",
+      "item": [
+        {
+          "name": "Listar filiales",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/filiales"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle Filial",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/filiales/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filial inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/filiales/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Presupuesto",
+      "item": [
+        {
+          "name": "Listar presupuestos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/presupuestos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle Presupuesto",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/presupuestos/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Presupuesto inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/presupuestos/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Línea de presupuesto",
+      "item": [
+        {
+          "name": "Listar lineas-presupuesto",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/lineas-presupuesto"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle LineaPresupuesto",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/lineas-presupuesto/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LineaPresupuesto inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/lineas-presupuesto/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ejecución mensual",
+      "item": [
+        {
+          "name": "Listar ejecuciones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/ejecuciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle EjecucionMensual",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/ejecuciones/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EjecucionMensual inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/ejecuciones/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Proyección de caja",
+      "item": [
+        {
+          "name": "Listar proyecciones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/proyecciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle ProyeccionCaja",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/proyecciones/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ProyeccionCaja inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/proyecciones/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Flujo de caja",
+      "item": [
+        {
+          "name": "Listar flujos-caja",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/flujos-caja"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle FlujoCaja",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/flujos-caja/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FlujoCaja inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/flujos-caja/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cuenta bancaria",
+      "item": [
+        {
+          "name": "Listar cuentas-bancarias",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cuentas-bancarias"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle CuentaBancaria",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cuentas-bancarias/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CuentaBancaria inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cuentas-bancarias/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Préstamo entre filiales",
+      "item": [
+        {
+          "name": "Listar prestamos-intercompania",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/prestamos-intercompania"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle PrestamoIntercompania",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/prestamos-intercompania/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PrestamoIntercompania inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/prestamos-intercompania/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Proveedor",
+      "item": [
+        {
+          "name": "Listar proveedores",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/proveedores"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle Proveedor",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/proveedores/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Proveedor inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/proveedores/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Factura por pagar",
+      "item": [
+        {
+          "name": "Listar facturas-por-pagar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/facturas-por-pagar"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle FacturaPorPagar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/facturas-por-pagar/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FacturaPorPagar inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/facturas-por-pagar/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lote de pago",
+      "item": [
+        {
+          "name": "Listar lotes-pago",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/lotes-pago"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle LotePago",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/lotes-pago/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LotePago inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/lotes-pago/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aprobación",
+      "item": [
+        {
+          "name": "Listar aprobaciones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/aprobaciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle AprobacionLote",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/aprobaciones/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AprobacionLote inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/aprobaciones/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Crédito bancario",
+      "item": [
+        {
+          "name": "Listar creditos-bancarios",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/creditos-bancarios"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle CreditoBancario",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/creditos-bancarios/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CreditoBancario inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/creditos-bancarios/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cuota",
+      "item": [
+        {
+          "name": "Listar cuotas-deuda",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cuotas-deuda"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle CuotaDeuda",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cuotas-deuda/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CuotaDeuda inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cuotas-deuda/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Covenant",
+      "item": [
+        {
+          "name": "Listar covenants",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/covenants"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle CovenantDeuda",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/covenants/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CovenantDeuda inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/covenants/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Medición trimestral",
+      "item": [
+        {
+          "name": "Listar mediciones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/mediciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle MedicionCovenantDeuda",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/mediciones/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MedicionCovenantDeuda inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/mediciones/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Exposición en USD",
+      "item": [
+        {
+          "name": "Listar exposiciones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/exposiciones"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle Exposicion",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/exposiciones/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Exposicion inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/exposiciones/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Forward",
+      "item": [
+        {
+          "name": "Listar forwards",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/forwards"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle Forward",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/forwards/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Forward inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/forwards/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Valoración diaria",
+      "item": [
+        {
+          "name": "Listar valoraciones-forward",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/valoraciones-forward"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle ValoracionForward",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/valoraciones-forward/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ValoracionForward inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/valoraciones-forward/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
